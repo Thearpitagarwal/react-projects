@@ -6,12 +6,18 @@ function App() {
   const [numberAllowed, setNumberAllowed] = useState(false)
   const [charAllowed, setcharAllowed] = useState(false)
   const [password, setpassword] = useState('')
+  const [copied, setcopied] = useState(false)
 
   const passwordref = useRef(null)
 
   const copypassword = () => {
     window.navigator.clipboard.writeText(password)
     passwordref.current?.select()
+
+    setTimeout(() => {
+      setcopied(false)
+    }, 2000);
+    setcopied(true)
   }
   const generatepassword = useCallback(() => {
     let pass = ""
@@ -38,7 +44,8 @@ function App() {
         <h1 className='text-white text-center my-3'> Password Generator </h1>
         <div className='flex shadow rounded-lg overflow-hidden mb-4'>
           <input type="text" value={password} className='="outline-none w-full py-1 px-3 bg-white' readOnly ref={passwordref} placeholder='Password' />
-          <button className='outline-none bg-blue-700 text-white px-3 py-0.5 shrink-0' onClick={copypassword}>COPY</button>
+          <button className={`outline-none ${copied ? "bg-green-700" :  "bg-blue-400"} text-white px-3 py-0.5 shrink-0 transition-all duration-300 ease-in-out delay-50`} onClick={copypassword} 
+          >{copied ? "Copied" : "Copy"}</button>
         </div>
 
         <div className='flex text-sm gap-x-2'>
